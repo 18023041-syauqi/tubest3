@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post-Insulator Keramik 1550EHS — Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --navy2: #1a2d42;
+    --yellow: #F5C518;
+    --yellow-soft: #FDE88A;
+    --teal: #00C9A7;
+    --red: #FF4757;
+    --orange: #FF6B35;
+    --blue: #4ECDC4;
+    --purple: #A855F7;
+    --gray: #8892A4;
+    --light: #F0F4F8;
+    --white: #FFFFFF;
+    --card-bg: #162032;
+    --card-bg2: #1E2F45;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── PROGRESS BAR ── */
+  #progress-bar {
+    position: fixed; top: 0; left: 0; height: 4px;
+    background: linear-gradient(90deg, var(--yellow), var(--teal));
+    width: 0%; z-index: 1000;
+    transition: width 0.2s ease;
+    box-shadow: 0 0 12px var(--yellow);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    padding: 14px 32px;
+    background: rgba(13,27,42,0.92);
+    backdrop-filter: blur(12px);
+    display: flex; align-items: center; gap: 12px;
+    z-index: 999;
+    border-bottom: 1px solid rgba(245,197,24,0.15);
+  }
+  nav .nav-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; color: var(--yellow); letter-spacing: 0.05em; }
+  .nav-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+  .nav-pill {
+    font-size: 11px; padding: 4px 12px; border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--gray); cursor: pointer; transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: none;
+  }
+  .nav-pill:hover, .nav-pill.active { background: var(--yellow); color: var(--navy); border-color: var(--yellow); font-weight: 600; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 120px 24px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(245,197,24,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 80% 80%, rgba(0,201,167,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(245,197,24,0.12); border: 1px solid rgba(245,197,24,0.3);
+    border-radius: 30px; padding: 6px 16px; margin-bottom: 28px;
+    font-size: 13px; color: var(--yellow); font-weight: 500;
+    animation: fadeDown 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: 1.1; max-width: 780px;
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+  .hero h1 span { color: var(--yellow); }
+  .hero-sub {
+    margin-top: 20px; font-size: 1.05rem; color: var(--gray);
+    max-width: 560px; animation: fadeUp 0.7s ease 0.2s both;
+  }
+  .hero-stats {
+    display: flex; gap: 28px; margin-top: 48px; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.7s ease 0.3s both;
+  }
+  .stat-card {
+    background: var(--card-bg); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 20px 28px; text-align: center;
+    min-width: 120px;
+  }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--yellow); }
+  .stat-label { font-size: 12px; color: var(--gray); margin-top: 4px; }
+
+  .scroll-hint {
+    position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--gray); font-size: 12px;
+    animation: bounce 2s infinite;
+  }
+  .scroll-hint .arrow { font-size: 18px; }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 0; }
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+  .section-label {
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--yellow); font-weight: 600; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px; background: rgba(245,197,24,0.3);
+    max-width: 60px;
+  }
+  h2 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem); line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .section-desc { color: var(--gray); font-size: 1rem; margin-bottom: 48px; max-width: 620px; }
+
+  /* ── ANALOGY BOX ── */
+  .analogy {
+    background: linear-gradient(135deg, rgba(245,197,24,0.1), rgba(0,201,167,0.06));
+    border: 1px solid rgba(245,197,24,0.25);
+    border-radius: 16px; padding: 24px 28px;
+    margin-bottom: 28px;
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .analogy-icon { font-size: 2rem; flex-shrink: 0; margin-top: 2px; }
+  .analogy-body strong { color: var(--yellow); font-weight: 600; display: block; margin-bottom: 6px; }
+  .analogy-body { font-size: 0.95rem; line-height: 1.7; }
+
+  /* ── CARDS GRID ── */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 32px; }
+  .card {
+    background: var(--card-bg); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 16px; padding: 24px;
+    transition: transform 0.25s, border-color 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent, var(--yellow));
+  }
+  .card:hover { transform: translateY(-4px); border-color: var(--accent, rgba(245,197,24,0.4)); }
+  .card-icon { font-size: 1.8rem; margin-bottom: 12px; }
+  .card h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
+  .card p { font-size: 0.875rem; color: var(--gray); line-height: 1.6; }
+  .card .tag { display: inline-block; margin-top: 12px; font-size: 11px; padding: 3px 10px; border-radius: 20px; background: rgba(255,255,255,0.07); color: var(--gray); }
+
+  /* ── HIGHLIGHT CHIPS ── */
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+  .chip {
+    padding: 6px 16px; border-radius: 30px; font-size: 13px; font-weight: 500;
+    border: 1px solid;
+  }
+  .chip-yellow { background: rgba(245,197,24,0.1); border-color: rgba(245,197,24,0.4); color: var(--yellow); }
+  .chip-teal { background: rgba(0,201,167,0.1); border-color: rgba(0,201,167,0.4); color: var(--teal); }
+  .chip-red { background: rgba(255,71,87,0.1); border-color: rgba(255,71,87,0.4); color: var(--red); }
+  .chip-orange { background: rgba(255,107,53,0.1); border-color: rgba(255,107,53,0.4); color: var(--orange); }
+  .chip-purple { background: rgba(168,85,247,0.1); border-color: rgba(168,85,247,0.4); color: var(--purple); }
+
+  /* ── FLOW DIAGRAM ── */
+  .flow { display: flex; align-items: stretch; gap: 0; flex-wrap: wrap; margin: 28px 0; }
+  .flow-step {
+    flex: 1; min-width: 120px;
+    background: var(--card-bg2);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 18px 16px;
+    text-align: center; position: relative;
+  }
+  .flow-step .icon { font-size: 1.6rem; margin-bottom: 8px; }
+  .flow-step .label { font-size: 12px; font-weight: 600; color: var(--white); }
+  .flow-step .sub { font-size: 11px; color: var(--gray); margin-top: 4px; }
+  .flow-arrow { display: flex; align-items: center; padding: 0 4px; color: var(--yellow); font-size: 1.2rem; flex-shrink: 0; }
+
+  /* ── DATA TABLE ── */
+  .data-table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 0.875rem; }
+  .data-table th {
+    background: rgba(245,197,24,0.1); color: var(--yellow);
+    padding: 12px 16px; text-align: left; font-weight: 600;
+    border-bottom: 1px solid rgba(245,197,24,0.25);
+  }
+  .data-table td { padding: 11px 16px; border-bottom: 1px solid rgba(255,255,255,0.05); color: var(--light); }
+  .data-table tr:hover td { background: rgba(255,255,255,0.03); }
+  .data-table .critical { color: var(--red); font-weight: 600; }
+  .data-table .warning { color: var(--orange); font-weight: 600; }
+  .data-table .safe { color: var(--teal); font-weight: 600; }
+
+  /* ── BIG NUMBER CALLOUT ── */
+  .callouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 32px 0; }
+  .callout {
+    background: var(--card-bg); border-radius: 16px;
+    padding: 24px 20px; text-align: center;
+    border: 1px solid rgba(255,255,255,0.07);
+    position: relative; overflow: hidden;
+  }
+  .callout::after {
+    content: ''; position: absolute; bottom: -20px; right: -20px;
+    width: 80px; height: 80px; border-radius: 50%;
+    background: var(--c, rgba(245,197,24,0.08));
+  }
+  .callout .num {
+    font-family: 'Syne', sans-serif; font-size: 2.4rem; font-weight: 800;
+    color: var(--c-text, var(--yellow)); line-height: 1;
+  }
+  .callout .unit { font-size: 0.8rem; color: var(--gray); font-weight: 500; }
+  .callout .desc { font-size: 0.8rem; color: var(--gray); margin-top: 8px; line-height: 1.5; }
+
+  /* ── EQUATION BOX ── */
+  .equation {
+    background: var(--card-bg); border-left: 4px solid var(--teal);
+    border-radius: 0 12px 12px 0; padding: 20px 24px;
+    font-family: 'Courier New', monospace; font-size: 1.1rem;
+    margin: 20px 0; color: var(--teal);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .equation .eq-explain { font-family: 'DM Sans', sans-serif; font-size: 0.82rem; color: var(--gray); margin-top: 6px; }
+
+  /* ── SCENARIO COMPARISON ── */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 28px 0; }
+  @media (max-width: 600px) { .compare { grid-template-columns: 1fr; } }
+  .compare-col {
+    background: var(--card-bg); border-radius: 16px; padding: 24px;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+  .compare-col.bad { border-color: rgba(255,71,87,0.3); }
+  .compare-col.good { border-color: rgba(0,201,167,0.3); }
+  .compare-col .col-title { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .compare-col ul { list-style: none; }
+  .compare-col ul li { font-size: 0.875rem; color: var(--gray); padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; gap: 8px; }
+  .compare-col ul li::before { content: '›'; color: var(--yellow); flex-shrink: 0; }
+
+  /* ── ALERT ── */
+  .alert {
+    border-radius: 14px; padding: 20px 24px; margin: 24px 0;
+    display: flex; gap: 14px; align-items: flex-start;
+    font-size: 0.9rem; line-height: 1.7;
+  }
+  .alert-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .alert-red { background: rgba(255,71,87,0.1); border: 1px solid rgba(255,71,87,0.3); }
+  .alert-yellow { background: rgba(245,197,24,0.08); border: 1px solid rgba(245,197,24,0.25); }
+  .alert-teal { background: rgba(0,201,167,0.08); border: 1px solid rgba(0,201,167,0.25); }
+
+  /* ── KEY INSIGHT ── */
+  .key-insight {
+    border-radius: 20px; padding: 32px;
+    background: linear-gradient(135deg, rgba(245,197,24,0.12) 0%, rgba(0,201,167,0.08) 100%);
+    border: 1px solid rgba(245,197,24,0.25);
+    margin: 32px 0; text-align: center;
+  }
+  .key-insight .ki-icon { font-size: 2.5rem; margin-bottom: 12px; }
+  .key-insight .ki-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--yellow); font-weight: 600; margin-bottom: 8px; }
+  .key-insight .ki-text { font-family: 'Syne', sans-serif; font-size: 1.25rem; font-weight: 700; line-height: 1.4; }
+  .key-insight .ki-sub { color: var(--gray); font-size: 0.9rem; margin-top: 10px; }
+
+  /* ── SECTION DIVIDER ── */
+  .divider {
+    display: flex; align-items: center; gap: 20px;
+    padding: 40px 0 60px; max-width: 900px; margin: 0 auto;
+  }
+  .divider-line { flex: 1; height: 1px; background: rgba(255,255,255,0.07); }
+  .divider-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); }
+
+  /* ── STEP LIST ── */
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step { display: flex; gap: 20px; padding: 24px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--accent, var(--yellow)); color: var(--navy);
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-body h4 { font-weight: 700; margin-bottom: 6px; font-size: 1rem; }
+  .step-body p { font-size: 0.875rem; color: var(--gray); line-height: 1.6; }
+
+  /* ── MITIGASI CARDS ── */
+  .mit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin: 32px 0; }
+  @media (max-width: 600px) { .mit-grid { grid-template-columns: 1fr; } }
+  .mit-card {
+    background: var(--card-bg); border-radius: 18px; padding: 26px;
+    border: 1px solid rgba(255,255,255,0.07);
+    transition: transform 0.2s;
+  }
+  .mit-card:hover { transform: translateY(-3px); }
+  .mit-card .mit-letter {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem;
+    margin-bottom: 14px;
+  }
+  .mit-card h4 { font-weight: 700; margin-bottom: 8px; font-size: 0.95rem; }
+  .mit-card p { font-size: 0.83rem; color: var(--gray); line-height: 1.6; }
+
+  /* ── STICKY ANCHOR SECTIONS ── */
+  .section-anchor { scroll-margin-top: 80px; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+  .fade-in {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: rgba(0,0,0,0.4); border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 40px 24px; text-align: center; color: var(--gray); font-size: 13px;
+  }
+  footer span { color: var(--yellow); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 640px) {
+    nav { padding: 12px 16px; }
+    .nav-pills { display: none; }
+    .hero-stats { gap: 16px; }
+    .stat-card { padding: 16px 20px; }
+    .cards { grid-template-columns: 1fr; }
+    .callouts { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-title">⚡ T3 Study Guide</div>
+  <div class="nav-pills">
+    <a class="nav-pill" href="#intro">Intro</a>
+    <a class="nav-pill" href="#model">Model</a>
+    <a class="nav-pill" href="#setup">Setup</a>
+    <a class="nav-pill" href="#normal">Normal</a>
+    <a class="nav-pill" href="#polusi">Polusi</a>
+    <a class="nav-pill" href="#dryband">Dryband</a>
+    <a class="nav-pill" href="#kesimpulan">Kesimpulan</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">⚡ EP3005 · Teknik Tegangan Tinggi · Kelompok 12</div>
+  <h1>Studi Polusi pada<br><span>Post-Insulator Keramik</span><br>1550EHS 500kV</h1>
+  <p class="hero-sub">Panduan belajar visual & ADHD-friendly — semua slide dijelaskan ulang dengan analogi, data, dan visual yang mudah dicerna</p>
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-num">18</div>
+      <div class="stat-label">Slide</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Skenario Uji</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">24</div>
+      <div class="stat-label">Variasi Parameter</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">500kV</div>
+      <div class="stat-label">Sistem Tegangan</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>scroll ke bawah</span>
+    <span class="arrow">↓</span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     SECTION 01 — INTRO
+════════════════════════════════════════════ -->
+<section id="intro" class="section-anchor">
+<div class="container">
+  <div class="fade-in">
+    <div class="section-label">01 — Pendahuluan</div>
+    <h2>Apa itu Post-Insulator Keramik?</h2>
+    <p class="section-desc">Slide 3 menjelaskan apa yang kita teliti dan kenapa itu penting.</p>
+  </div>
+
+  <div class="analogy fade-in">
+    <div class="analogy-icon">🍡</div>
+    <div class="analogy-body">
+      <strong>Analoginya gini:</strong>
+      Bayangkan tiang listrik PLN yang menyangga kabel. Nah, ada komponen seperti "sotong" berlapis-lapis berwarna coklat di ujung tiang itu — itulah <em>post insulator</em>. Fungsinya: menahan kabel agar tidak jatuh (mekanik) sekaligus memastikan listrik tidak nyasar ke tiang (isolasi). Yang kita pelajari adalah yang terbuat dari <em>keramik/porselen</em> untuk sistem 500 kV.
+    </div>
+  </div>
+
+  <div class="cards fade-in">
+    <div class="card" style="--accent: var(--teal);">
+      <div class="card-icon">🛡️</div>
+      <h3>Fungsi Isolasi</h3>
+      <p>Mencegah arus listrik mengalir dari konduktor HV ke tiang/tanah. Tanpa ini → korsleting!</p>
+      <span class="tag">Electrical</span>
+    </div>
+    <div class="card" style="--accent: var(--orange);">
+      <div class="card-icon">💪</div>
+      <h3>Penyangga Mekanik</h3>
+      <p>Menahan beban fisik dari kabel konduktor yang tergantung. Harus kuat secara struktural.</p>
+      <span class="tag">Mechanical</span>
+    </div>
+    <div class="card" style="--accent: var(--yellow);">
+      <div class="card-icon">🏭</div>
+      <h3>Tipe: ANSI 1550EHS</h3>
+      <p>Isolator yang kita simulasikan. Didesain untuk sistem 500 kV AC. BIL = 1550 kV.</p>
+      <span class="tag">Specific Model</span>
+    </div>
+  </div>
+
+  <div class="fade-in">
+    <h3 style="margin-bottom: 20px; font-family: 'Syne', sans-serif;">Kenapa kita perlu simulasi ini?</h3>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="icon">☁️</div>
+        <div class="label">Polutan</div>
+        <div class="sub">Debu, asap, garam</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="icon">💧</div>
+        <div class="label">Wetting</div>
+        <div class="sub">Hujan, embun</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="icon">⚡</div>
+        <div class="label">Arus Bocor</div>
+        <div class="sub">Leakage current</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="icon">🔥</div>
+        <div class="label">Flashover</div>
+        <div class="sub">Kegagalan isolasi</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="icon">🔬</div>
+        <div class="label">Studi FEM</div>
+        <div class="sub">Simulasi COMSOL</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fade-in" style="margin-top: 32px;">
+    <div class="chips">
+      <span class="chip chip-red">Leakage Current 💧</span>
+      <span class="chip chip-orange">Field Enhancement ⚡</span>
+      <span class="chip chip-yellow">Short-Aging 🔥</span>
+      <span class="chip chip-purple">Partial Discharge 💥</span>
+    </div>
+    <p style="font-size: 0.875rem; color: var(--gray);">Ini 4 dampak utama polutan terhadap isolator yang kita investigasi.</p>
+  </div>
+</div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+<!-- ════════════════════════════════════════════
+     SECTION 02 — MODEL
+════════════════════════════════════════════ -->
+<section id="model" class="section-anchor">
+<div class="container">
+  <div class="fade-in">
+    <div class="section-label">02 — Pemodelan Geometri</div>
+    <h2>Gimana kita buat modelnya?</h2>
+    <p class="section-desc">Slide 4–5: Kita rekonstruksi isolator nyata ke dalam simulasi komputer (COMSOL). Ini tahap fondasi — salah di sini, hasil simulasi salah semua.</p>
+  </div>
+
+  <div class="analogy fade-in">
+    <div class="analogy-icon">🎮</div>
+    <div class="analogy-body">
+      <strong>Analoginya:</strong> Seperti bikin karakter game dari satu action figure nyata. Kita ukur semua dimensinya dari datasheet, terus input ke software — lalu beri setiap bagian sifat material (keras, konduktif, dll). Baru setelah itu kita bisa "simulasikan" apa yang terjadi saat dialiri listrik 500 kV.
+    </div>
+  </div>
+
+  <div class="fade-in">
+    <h3 style="font-family:'Syne',sans-serif; margin-bottom: 20px;">Parameter Isolator (dari Datasheet Suzhou Porcelain)</h3>
+    <div class="callouts">
+      <div class="callout" style="--c: rgba(245,197,24,0.1); --c-text: var(--yellow);">
+        <div class="num">500</div>
+        <div class="unit">kV (sistem)</div>
+        <div class="desc">Tegangan antar fasa</div>
+      </div>
+      <div class="callout" style="--c: rgba(0,201,167,0.1); --c-text: var(--teal);">
+        <div class="num">408</div>
+        <div class="unit">kV (V<sub>ph-peak</sub>)</div>
+        <div class="desc">Tegangan puncak fasa-tanah yang dipakai</div>
+      </div>
+      <div class="callout" style="--c: rgba(168,85,247,0.1); --c-text: var(--purple);">
+        <div class="num">1550</div>
+        <div class="unit">kV (BIL)</div>
+        <div class="desc">Batas impuls petir</div>
+      </div>
+      <div class="callout" style="--c: rgba(255,107,53,0.1); --c-text: var(--orange);">
+        <div class="num">7747</div>
+        <div class="unit">mm</div>
+        <div class="desc">Creepage distance (305 inch)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="analogy fade-in">
+    <div class="analogy-icon">🧮</div>
+    <div class="analogy-body">
+      <strong>Kenapa 408 kV, bukan 318 kV?</strong>
+      Datasheet bilang test voltage = 318 kV RMS. Tapi kita mau pakai di sistem 500 kV. Rumusnya:
+      V<sub>ph-peak</sub> = (500/√3) × √2 = 288.7 × 1.414 = <strong style="color:var(--yellow)">408.2 kV</strong>.
+      Ini masih aman karena jauh di bawah BIL 1550 kV.
+    </div>
+  </div>
+
+  <div class="fade-in">
+    <h3 style="font-family:'Syne',sans-serif; margin-bottom: 20px;">Material Properties</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Bagian</th>
+          <th>Material</th>
+          <th>εr (permitivitas)</th>
+          <th>σ (konduktivitas)</th>
+          <th>Sifat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Badan isolator</td><td>Porcelain</td><td>6</td><td>10⁻¹³ S/m</td><td class="safe">Insulator kuat</td></tr>
+        <tr><td>Clamp, fitting, ring</td><td>Steel</td><td>1</td><td>6×10⁶ S/m</td><td class="critical">Konduktor</td></tr>
+        <tr><td>Udara sekitar</td><td>Air</td><td>1</td><td>10⁻²⁰ S/m</td><td class="safe">Insulator sempurna</td></tr>
+        <tr><td>Struktur bawah</td><td>Beton</td><td>5</td><td>10⁻³ S/m</td><td class="warning">Semi-konduktif</td></tr>
+        <tr><td>Lapisan polutan</td><td>Salt layer</td><td>4.8</td><td><strong>0.21–2.4 S/m</strong></td><td class="critical">Divariasikan!</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="fade-in">
+    <h3 style="font-family:'Syne',sans-serif; margin: 28px 0 16px;">Strategi Meshing — Kenapa Penting?</h3>
+    <div class="analogy">
+      <div class="analogy-icon">🕸️</div>
+      <div class="analogy-body">
+        <strong>Mesh = kerapatan jaring simulasi</strong>
+        Simulasi FEM bagi domain menjadi ribuan elemen kecil. Makin rapat mesh → makin akurat tapi makin lama. Kita pake strategi cerdas: <em>extremely fine</em> untuk semua domain, tapi <em>boundary layer mesh manual</em> khusus lapisan polutan (karena ketebalannya cuma 300–800 µm — sangat tipis!).
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card" style="--accent: var(--yellow);">
+        <div class="card-icon">🌍</div>
+        <h3>Extremely Fine Mesh</h3>
+        <p>Untuk domain besar: udara, keramik, beton, fitting, grading ring. Akurasi distribusi medan merata.</p>
+      </div>
+      <div class="card" style="--accent: var(--teal);">
+        <div class="card-icon">🔬</div>
+        <h3>Boundary Layer Mesh</h3>
+        <p>Untuk lapisan polutan tipis (300–800 µm). Elemen sangat rapat mengikuti permukaan isolator persis.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="fade-in">
+    <h3 style="font-family:'Syne',sans-serif; margin: 28px 0 16px;">Fungsi Grading Ring</h3>
+    <div class="analogy">
+      <div class="analogy-icon">💍</div>
+      <div class="analogy-body">
+        <strong>Grading ring = cincin logam di ujung atas isolator</strong>
+        Tanpa ring: medan listrik menumpuk di ujung tajam terminal HV → bahaya. Dengan ring: medan "menyebar" merata ke sekeliling ring yang melengkung → lebih aman. Ring ini dipasang di sisi HV dan punya potensial sama dengan terminal HV.
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card" style="--accent: var(--teal);">
+        <div class="card-icon">📉</div>
+        <h3>Turunkan Emax</h3>
+        <p>Medan listrik maksimum turun dari ~34 kV/cm → ~7–10 kV/cm. Penurunan 5×!</p>
+      </div>
+      <div class="card" style="--accent: var(--teal);">
+        <div class="card-icon">📊</div>
+        <h3>Ratakan Potensial</h3>
+        <p>Distribusi potensial jadi lebih gradual dan merata sepanjang badan isolator.</p>
+      </div>
+      <div class="card" style="--accent: var(--orange);">
+        <div class="card-icon">⚖️</div>
+        <h3>Trade-off</h3>
+        <p>Ring sendiri jadi area medan tertinggi (karena berpotensial HV). Ada hotspot baru di ring.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+<!-- ════════════════════════════════════════════
+     SECTION 03 — SETUP
+════════════════════════════════════════════ -->
+<section id="setup" class="section-anchor">
+<div class="container">
+  <div class="fade-in">
+    <div class="section-label">03 — Setup Simulasi</div>
+    <h2>Bagaimana simulasinya dikonfigurasi?</h2>
+    <p class="section-desc">Slide 6: Ini "resep" simulasinya — apa yang kita input, jenis fisika yang dipakai, dan output yang dicari.</p>
+  </div>
+
+  <div class="fade-in">
+    <h3 style="font-family:'Syne',sans-serif; margin-bottom: 16px;">Governing Equations — Fisika yang Dipakai</h3>
+    <div class="analogy">
+      <div class="analogy-icon">🧠</div>
+      <div class="analogy-body">
+        <strong>Physics Interface: Electric Current (EC)</strong> — bukan Electrostatic!
+        Kenapa? Karena kita mau lihat <em>arus bocor</em> (leakage current) di lapisan polutan yang konduktif. Electrostatic tidak menghitung arus. EC bisa menghitung distribusi arus dan medan listrik secara bersamaan.
+      </div>
+    </div>
+
+    <div class="equation">
+      <div>∇ · J = 0 &nbsp;&nbsp;<span class="eq-explain">→ Continuity: arus tidak hilang, masuk = keluar</span></div>
+      <div>J = σE &nbsp;&nbsp;<span class="eq-explain">→ Ohm's law: arus = konduktivitas × medan listrik</span></div>
+      <div>∇ · (σ ∇V) = 0 &nbsp;&nbsp;<span class="eq-explain">→ Gabungan keduanya: persamaan utama yang di-solve COMSOL</span></div>
+    </div>
+    <p style="font-size: 0.85rem; color: var(--gray);">Dari tiga persamaan di atas, COMSOL mencari distribusi V (potensial) di seluruh domain, lalu hitung E = -∇V dan J = σE.</p>
+  </div>
+
+  <div class="fade-in" style="margin-top: 32px;">
+    <h3 style="font-family:'Syne',sans-serif; margin-bottom: 16px;">Boundary Conditions</h3>
+    <div class="cards">
+      <div class="card" style="--accent: var(--red);">
+        <div class="card-icon">⚡</div>
+        <h3>HV Terminal</h3>
+        <p><strong style="color: var(--yellow)">V = 408,2 kV</strong><br>Terminal atas diberi tegangan puncak sistem 500 kV.</p>
+      </div>
+      <div class="card" style="--accent: var(--teal);">
+        <div class="card-icon">🌍</div>
+        <h3>Ground (Tanah)</h3>
+        <p><strong style="color: var(--teal)">V = 0 V</strong><br>Bagian bawah (beton) di-ground-kan = referensi nol.</p>
+      </div>
+      <div class="card" style="--accent: var(--gray);">
+        <div class="card-icon">∞</div>
+        <h3>Infinite Domain</h3>
+        <p><strong style="color: var(--gray)">V = 0 V</strong><br>Batas luar domain udara = simulasi "infinity". Medan tidak terbatas.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="fade-in">
+    <h3 style="font-family:'Syne',sans-serif; margin: 28px 0 16px;">Parameter Variasi (Parameter Sweep)</h3>
+    <div class="callouts">
+      <div class="callout" style="--c: rgba(0,201,167,0.1); --c-text: var(--teal);">
+        <div class="num">8</div>
+        <div class="unit">nilai σ polutan</div>
+        <div class="desc">0.21, 0.3, 0.42, 0.6, 0.85, 1.2, 1.69, 2.4 S/m</div>
+      </div>
+      <div class="callout" style="--c: rgba(245,197,24,0.1); --c-text: var(--yellow);">
+        <div class="num">3</div>
+        <div class="unit">ketebalan polutan</div>
+        <div class="desc">300 µm · 500 µm · 800 µm</div>
+      </div>
+      <div class="callout" style="--c: rgba(168,85,247,0.1); --c-text: var(--purple);">
+        <div class="num">24</div>
+        <div class="unit">total simulasi</div>
+        <div class="desc">8 × 3 = 24 kombinasi yang di-run</div>
+      </div>
+      <div class="callout" style="--c: rgba(255,107,53,0.1); --c-text: var(--orange);">
+        <div class="num">50</div>
+        <div class="unit">Hz</div>
+        <div class="desc">Frequency domain — sesuai PLN/grid Indonesia</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fade-in">
+    <h3 style="font-family:'Syne',sans-serif; margin: 28px 0 16px;">2 Tipe Kondisi Polusi (IEC 60507-2013)</h3>
+    <div class="compare">
+      <div class="compare-col">
+        <div class="col-title"><span>🌫️</span> Uniformly Polluted</div>
+        <ul>
+          <li>Polutan menutupi HAMPIR SELURUH permukaan porselen</li>
+          <li>Kondisi: sudah lama kotor & basah merata</li>
+          <li>Contoh nyata: area pesisir dengan garam menyebar rata</li>
+          <li>Leakage current: BESAR dan merata</li>
+        </ul>
+      </div>
+      <div class="compare-col">
+        <div class="col-title"><span>🩹</span> Non-Uniformly Polluted (Dry Band)</div>
+        <ul>
+          <li>Ada bagian kering (dry) dan bagian basah (polluted)</li>
+          <li>Dry band = polutan mengering akibat panas Joule</li>
+          <li>Contoh nyata: awal musim hujan, embun pagi di isolator kotor</li>
+          <li>Lebih berbahaya meski arus bocornya lebih kecil!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+<!-- ════════════════════════════════════════════
+     SECTION 04 — KONDISI NORMAL
+════════════════════════════════════════════ -->
+<section id="normal" class="section-anchor">
+<div class="container">
+  <div class="fade-in">
+    <div class="section-label">04 — Hasil Kondisi Normal</div>
+    <h2>Apa yang terjadi tanpa polutan?</h2>
+    <p class="section-desc">Slide 7–9: Ini baseline kita. Kita simulasikan isolator bersih dengan dan tanpa grading ring. Hasilnya menunjukkan seberapa krusial grading ring itu.</p>
+  </div>
+
+  <div class="fade-in">
+    <h3 style="font-family:'Syne',sans-serif; margin-bottom: 20px;">Perbandingan: Dengan vs Tanpa Grading Ring</h3>
+    <div class="compare">
+      <div class="compare-col bad">
+        <div class="col-title"><span>❌</span> Tanpa Grading Ring</div>
+        <ul>
+          <li>Emax mencapai ~34 kV/cm di ujung HV terminal</li>
+          <li>Field terkonsentrasi di tepi tajam junction logam-porcelain</li>
+          <li>Penurunan potensial mendadak — hanya di ujung atas</li>
+          <li>Bagian bawah berpotensial rendah langsung</li>
+          <li>Risiko korona & partial discharge tinggi</li>
+        </ul>
+      </div>
+      <div class="compare-col good">
+        <div class="col-title"><span>✅</span> Dengan Grading Ring</div>
+        <ul>
+          <li>Emax turun ke ~7–10 kV/cm — turun 5×!</li>
+          <li>Field berpindah ke permukaan melengkung ring</li>
+          <li>Penurunan potensial bertahap & merata sepanjang badan</li>
+          <li>Distribusi stress lebih aman di seluruh isolator</li>
+          <li>Trade-off: ring sendiri jadi area field tinggi</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="fade-in">
+    <div class="key-insight">
+      <div class="ki-icon">💡</div>
+      <div class="ki-label">Insight Utama — Slide 8</div>
+      <div class="ki-text">Grading ring tidak cuma "memindahkan" hotspot — ia juga <em>menurunkan intensitas dan meratakan distribusinya</em> secara global.</div>
+      <div class="ki-sub">Ini penting: bukan sekadar relokasi bahaya, tapi reduksi bahaya yang nyata.</div>
+    </div>
+  </div>
+
+  <div class="fade-in">
+    <h3 style="font-family:'Syne',sans-serif; margin: 28px 0 16px;">Analisis Cross Section 2D — Slide 9</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Distribusi Potensial Tidak Linear</h4>
+          <p>Garis equipotential tidak berjarak seragam → ada daerah yang "dipadati" medan listrik. Penyebab: bentuk shed, fitting logam, dan grading ring mengubah geometri medan.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Steep Drop Region = Hotspot</h4>
+          <p>Daerah dengan perubahan potensial paling tajam = medan listrik paling besar (E = -∇V). Lokasinya: terminal HV, clamp atas, grading ring, dan ujung shed atas.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Konsistensi Hotspot di Semua Visualisasi</h4>
+          <p>3D surface, 2D cross section, dan center line plot — semua menunjuk ke lokasi kritis yang <em>sama</em>. Ini validasi bahwa hasil simulasi konsisten dan dapat dipercaya.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+<!-- ════════════════════════════════════════════
+     SECTION 05 — KONDISI POLUSI
+════════════════════════════════════════════ -->
+<section id="polusi" class="section-anchor">
+<div class="container">
+  <div class="fade-in">
+    <div class="section-label">05 — Hasil Kondisi Polusi Uniform</div>
+    <h2>Apa yang terjadi saat isolator kotor?</h2>
+    <p class="section-desc">Slide 10–14: Ini inti dari studi kita. 10 pertanyaan diajukan dan dijawab dari data simulasi 24 variasi parameter.</p>
+  </div>
+
+  <div class="analogy fade-in">
+    <div class="analogy-icon">🧂</div>
+    <div class="analogy-body">
+      <strong>Analoginya:</strong> Bayangkan permukaan isolator dilapisi garam laut yang basah. Garam + air = konduktif. Tiba-tiba permukaan yang harusnya insulator justru <em>bisa ngalirin listrik</em>. Makin banyak garamnya (konduktivitas tinggi), makin banyak arus bocor. Makin tebal lapisannya, makin besar total arus yang mengalir.
+    </div>
+  </div>
+
+  <div class="fade-in">
+    <h3 style="font-family:'Syne',sans-serif; margin-bottom: 20px;">📊 Data Leakage Current (mA)</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Ketebalan (d)</th>
+          <th>σ = 0.21 S/m (ringan)</th>
+          <th>σ = 2.4 S/m (berat)</th>
+          <th>Faktor Naik</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>300 µm</td><td>5.56 mA</td><td class="critical">48.4 mA</td><td class="critical">8.7×</td></tr>
+        <tr><td>500 µm</td><td>9.11 mA</td><td class="warning">69.7 mA</td><td class="warning">7.6×</td></tr>
+        <tr><td>800 µm</td><td>14.24 mA</td><td class="warning">93.2 mA</td><td class="warning">6.5×</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="fade-in">
+    <h3 style="font-family:'Syne',sans-serif; margin: 28px 0 16px;">10 Pertanyaan & Jawaban Kunci (Slide 10–14)</h3>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num" style="background: var(--teal);">Q1</div>
+        <div class="step-body">
+          <h4>Apakah konduktivitas polutan menaikkan leakage current secara signifikan?</h4>
+          <p><strong style="color: var(--teal)">YA, sangat signifikan.</strong> Kenaikan 6.5–8.7× saat σ naik dari 0.21 → 2.4 S/m. Ini karena J = σE → arus berbanding lurus dengan σ. Konduktivitas tinggi (basah/polusi berat) membuat permukaan hampir seperti konduktor.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background: var(--orange);">Q2</div>
+        <div class="step-body">
+          <h4>Apakah arus & field menyebar merata sepanjang creepage path?</h4>
+          <p><strong style="color: var(--orange)">TIDAK merata.</strong> Ada 3 region berbeda: (1) shed biasa: 0.3–3 kV/cm periodik, (2) junction metal: turun drastis karena equipotential, (3) HV termination: >1000 kV/cm — hotspot kritis! Variasi σ ubah magnitude, tapi lokasi hotspot tetap sama.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background: var(--yellow);">Q3</div>
+        <div class="step-body">
+          <h4>Apakah perubahan thickness mengubah nilai atau pola?</h4>
+          <p><strong style="color: var(--yellow)">KEDUANYA.</strong> Nilai: d tipis (300µm) → Emax tinggi; d tebal (800µm) → arus total besar. Pola: d tipis = gradient tajam & peak sharp; d tebal = gradient landai & peak lebih lebar. Lokasi hotspot tetap sama, hanya intensitas berubah.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background: var(--red);">Q4</div>
+        <div class="step-body">
+          <h4>Kondisi mana yang paling berbahaya?</h4>
+          <p><strong style="color: var(--red)">d = 300 µm + σ = 2.4 S/m → Emax ≈ 600 kV/cm.</strong><br>
+          Berbahaya karena: 600 >> dielectric strength porcelain (150–300 kV/cm), 20× lebih tinggi dari air breakdown (~30 kV/cm). Flashover dan breakdown hampir pasti terjadi! Ini kondisi yang terjadi saat kabut/embun di awal hujan pada area berpolusi berat.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background: var(--purple);">Q5</div>
+        <div class="step-body">
+          <h4>Apakah polutan membuat permukaan jadi "magnet" bagi arus?</h4>
+          <p><strong style="color: var(--purple)">YA.</strong> Rasio konduktivitas polutan vs udara = 10¹³–10¹⁴ kali! Arus mengikuti resistansi terendah → permukaan terpolusi. Field lines "membelok" masuk ke lapisan polutan. Polutan mengubah isolator dari <em>"blocking"</em> → <em>"leaking"</em>.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background: var(--teal);">Q6–10</div>
+        <div class="step-body">
+          <h4>Pertanyaan 6–10: Semua tren konsisten?</h4>
+          <p><strong style="color: var(--teal)">YA, konsisten.</strong> Semua parameter (leakage current, current density, Emax) monoton naik terhadap σ. Bentuk kurva identik antar thickness, hanya berbeda offset/magnitude. Ini <em>memvalidasi simulasi</em> — fisika yang diimplementasikan sudah benar. Konduktivitas σ adalah faktor dominan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fade-in">
+    <div class="alert alert-red">
+      <div class="alert-icon">🚨</div>
+      <div>
+        <strong>Kondisi Paling Kritis:</strong> d = 300 µm + σ = 2.4 S/m menghasilkan Emax ≈ 600 kV/cm, yang <strong>2–4× melebihi dielectric strength porselen</strong>. Ini berarti flashover <em>sangat mungkin terjadi</em>. Kondisi ini terjadi pada awal hujan setelah periode kering panjang di area industri atau pesisir.
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+<!-- ════════════════════════════════════════════
+     SECTION 06 — DRY BAND
+════════════════════════════════════════════ -->
+<section id="dryband" class="section-anchor">
+<div class="container">
+  <div class="fade-in">
+    <div class="section-label">06 — Kondisi Dry Band</div>
+    <h2>Kondisi yang paling licik ⚠️</h2>
+    <p class="section-desc">Slide 15–17: Dry band adalah kondisi paling berbahaya meskipun arus bocornya justru <em>lebih kecil</em>. Ini paradoks penting yang harus kamu pahami!</p>
+  </div>
+
+  <div class="analogy fade-in">
+    <div class="analogy-icon">🌊</div>
+    <div class="analogy-body">
+      <strong>Analoginya — Bendungan Setengah Jebol:</strong>
+      Bayangkan air mengalir melalui selokan yang lebar (polutan basah). Arusnya banyak tapi tekanannya rendah. Sekarang selokan itu menyempit drastis di satu titik (dry band). Air yang sama <em>dipaksa</em> melewati celah sempit → tekanan di titik itu melonjak ekstrem. Inilah yang terjadi dengan medan listrik di dry band!
+    </div>
+  </div>
+
+  <div class="fade-in">
+    <h3 style="font-family:'Syne',sans-serif; margin-bottom: 16px;">Mekanisme Dry Band — Step by Step</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num" style="background: var(--orange);">1</div>
+        <div class="step-body">
+          <h4>Arus bocor mengalir melalui lapisan polutan basah</h4>
+          <p>Lapisan polutan basah konduktif → arus bocor besar mengalir di permukaan.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background: var(--orange);">2</div>
+        <div class="step-body">
+          <h4>Joule heating → lapisan mengering di satu titik</h4>
+          <p>Arus besar × resistansi = panas. Panas → air menguap → lapisan di area tertentu mengering = "dry band".</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background: var(--red);">3</div>
+        <div class="step-body">
+          <h4>Dry band memutus kontinuitas lapisan konduktif</h4>
+          <p>Pita kering = isolatif. Total resistansi permukaan melonjak → leakage current justru TURUN.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num" style="background: var(--red);">4</div>
+        <div class="step-body">
+          <h4>Seluruh voltage drop terkonsentrasi di celah sempit</h4>
+          <p>408 kV harus "jatuh" melewati celah dry band yang sangat sempit → E = V/d menjadi EKSTREM.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fade-in">
+    <div class="key-insight" style="background: linear-gradient(135deg, rgba(255,71,87,0.12) 0%, rgba(255,107,53,0.08) 100%); border-color: rgba(255,71,87,0.35);">
+      <div class="ki-icon">😱</div>
+      <div class="ki-label" style="color: var(--red)">Paradoks Dry Band</div>
+      <div class="ki-text">Leakage current TURUN, tapi risiko flashover justru NAIK drastis</div>
+      <div class="ki-sub">Ini implikasi kritikal: monitoring hanya dari arus bocor tidak cukup untuk mendeteksi bahaya dry band. Perlu monitoring partial discharge juga!</div>
+    </div>
+  </div>
+
+  <div class="fade-in">
+    <div class="compare">
+      <div class="compare-col">
+        <div class="col-title"><span>🌊</span> Uniformly Polluted</div>
+        <ul>
+          <li>Leakage current: BESAR (93 mA di d=800µm, σ=2.4)</li>
+          <li>Field di dry band area: relatif merata</li>
+          <li>Voltage drop tersebar sepanjang creepage path</li>
+          <li>Bahaya: arus bocor tinggi, aging dipercepat</li>
+          <li>Bisa terdeteksi dari monitoring arus</li>
+        </ul>
+      </div>
+      <div class="compare-col bad">
+        <div class="col-title"><span>⚡</span> With Dry Band</div>
+        <ul>
+          <li>Leakage current: TURUN (karena resistansi naik)</li>
+          <li>Field di ujung dry band: MELONJAK ekstrem (>55 kV/cm)</li>
+          <li>Hampir semua voltage drop di celah sempit dry band</li>
+          <li>Bahaya: partial discharge, corona, flashover permukaan</li>
+          <li>TIDAK bisa terdeteksi hanya dari monitoring arus!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-yellow fade-in">
+    <div class="alert-icon">🔍</div>
+    <div>
+      <strong>Dari Grafik Slide 17:</strong> Creepage distance vs Electric field untuk kondisi dry band menunjukkan puncak-puncak tajam yang periodik di setiap shed. Field enhancement di ujung dry band mencapai >55 kV/cm, jauh melebihi kondisi uniformly polluted. Area ujung dry band paling rentan mengalami PD, corona, dan flashover permukaan.
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="divider"><div class="divider-line"></div><div class="divider-dot"></div><div class="divider-line"></div></div>
+
+<!-- ════════════════════════════════════════════
+     SECTION 07 — KESIMPULAN & MITIGASI
+════════════════════════════════════════════ -->
+<section id="kesimpulan" class="section-anchor">
+<div class="container">
+  <div class="fade-in">
+    <div class="section-label">07 — Kesimpulan & Mitigasi</div>
+    <h2>Apa yang bisa kita simpulkan?</h2>
+    <p class="section-desc">Slide 18: Ini slide paling krusial — rangkuman semua temuan dan rekomendasi engineering yang konkret.</p>
+  </div>
+
+  <div class="fade-in">
+    <h3 style="font-family:'Syne',sans-serif; margin-bottom: 20px;">Ringkasan 3 Skenario</h3>
+    <div class="cards">
+      <div class="card" style="--accent: var(--teal);">
+        <div class="card-icon">✅</div>
+        <h3>Kondisi Normal</h3>
+        <p>Grading ring sangat efektif: Emax turun 5× (34 → 7 kV/cm). Distribusi potensial merata. Trade-off: ring sendiri jadi hotspot baru. Hotspot konsisten di 3D, 2D, dan center line.</p>
+        <span class="tag" style="color: var(--teal); border-color: rgba(0,201,167,0.3);">Terkendali ✓</span>
+      </div>
+      <div class="card" style="--accent: var(--orange);">
+        <div class="card-icon">⚠️</div>
+        <h3>Uniformly Polluted</h3>
+        <p>σ dominan naikan leakage current 8.7×. d tipis → Emax tinggi; d tebal → arus total besar. Kondisi kritis: d=300µm + σ=2.4 S/m → Emax 600 kV/cm → <strong>flashover imminent!</strong></p>
+        <span class="tag" style="color: var(--orange); border-color: rgba(255,107,53,0.3);">Berbahaya ⚠️</span>
+      </div>
+      <div class="card" style="--accent: var(--red);">
+        <div class="card-icon">🔥</div>
+        <h3>Dry Band (Non-Uniform)</h3>
+        <p>Leakage current TURUN tapi field enhancement MELONJAK di ujung dry band. Paling rawan flashover. Tidak bisa dideteksi dari arus bocor saja — perlu monitoring PD!</p>
+        <span class="tag" style="color: var(--red); border-color: rgba(255,71,87,0.3);">Paling Berbahaya ❗</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="fade-in">
+    <div class="key-insight">
+      <div class="ki-icon">🏆</div>
+      <div class="ki-label">Temuan Terpenting</div>
+      <div class="ki-text">"Leakage current saja tidak cukup sebagai indikator kondisi isolator"</div>
+      <div class="ki-sub">Dry band justru menurunkan leakage current sambil meningkatkan risiko flashover. Monitoring harus multi-parameter: arus bocor + partial discharge secara bersamaan.</div>
+    </div>
+  </div>
+
+  <div class="fade-in">
+    <h3 style="font-family:'Syne',sans-serif; margin: 32px 0 20px;">4 Strategi Mitigasi</h3>
+    <div class="mit-grid">
+      <div class="mit-card">
+        <div class="mit-letter" style="background: rgba(245,197,24,0.15); color: var(--yellow);">A</div>
+        <h4>Desain & Geometri</h4>
+        <p>Pasang grading ring di terminal HV. Pilih isolator dengan creepage distance besar sesuai <strong>heavy pollution class (IEC 60815)</strong>. Creepage besar → jarak bocor lebih panjang → flashover lebih sulit terjadi.</p>
+      </div>
+      <div class="mit-card">
+        <div class="mit-letter" style="background: rgba(0,201,167,0.15); color: var(--teal);">B</div>
+        <h4>Coating Hidrofobik</h4>
+        <p>Aplikasikan <strong>RTV-silicone rubber</strong> di permukaan isolator. Silicone menolak air (hydrophobic) → lapisan basah konduktif tidak terbentuk → field attraction ke permukaan dicegah.</p>
+      </div>
+      <div class="mit-card">
+        <div class="mit-letter" style="background: rgba(255,107,53,0.15); color: var(--orange);">C</div>
+        <h4>Maintenance & Washing</h4>
+        <p>Inspeksi rutin + <strong>live-line washing</strong> di area pesisir/industri. Pembersihan rutin mencegah akumulasi polutan yang memicu σ tinggi dan kondisi kritis. Tidak perlu shutdown sistem!</p>
+      </div>
+      <div class="mit-card">
+        <div class="mit-letter" style="background: rgba(168,85,247,0.15); color: var(--purple);">D</div>
+        <h4>Monitoring Multi-Parameter</h4>
+        <p>Pantau leakage current <strong>+</strong> partial discharge secara bersamaan. Dry band tidak terdeteksi dari arus saja — PD monitoring wajib ada untuk antisipasi flashover dini.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert alert-teal fade-in">
+    <div class="alert-icon">🎯</div>
+    <div>
+      <strong>Rekomendasi Prioritas untuk Sistem 500 kV Indonesia:</strong> Implementasi coating RTV-silicone (B) adalah cost-effective terbaik untuk isolator eksisting. Untuk instalasi baru, kombinasikan A + B + D dari awal. Area pesisir (Jawa Tengah-Timur, Sulawesi, Kalimantan) prioritas utama.
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>📚 Study Guide — Kelompok 12 · EP3005 Teknik Tegangan Tinggi · <span>Post-Insulator Keramik 1550EHS 500kV</span></p>
+  <p style="margin-top: 8px; font-size: 11px; opacity: 0.6;">Dibuat untuk membantu memahami semua slide presentasi dengan cara yang lebih visual & mudah dicerna.</p>
+</footer>
+
+<script>
+  // PROGRESS BAR
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.body.scrollHeight - window.innerHeight;
+    const pct = (scrollTop / docHeight) * 100;
+    document.getElementById('progress-bar').style.width = pct + '%';
+  });
+
+  // FADE IN ON SCROLL
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ACTIVE NAV PILL
+  const sections = document.querySelectorAll('section[id]');
+  const pills = document.querySelectorAll('.nav-pill');
+  const navObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        pills.forEach(p => p.classList.remove('active'));
+        const active = document.querySelector(`.nav-pill[href="#${e.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => navObs.observe(s));
+</script>
+</body>
+</html>
